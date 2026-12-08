@@ -463,7 +463,7 @@
 
   <div class="quiz-card">
     <div class="quiz-cats" id="quizCats"></div>
-    <div class="quiz-question">what does <b id="quizCode">10-4</b> mean?</div>
+    <div class="quiz-question">what does <b id="quizCode">CODE-6</b> mean?</div>
     <div class="quiz-options" id="quizOptions"></div>
     <div class="quiz-btns">
       <button class="quiz-btn primary" id="quizNextBtn" onclick="nextQuiz()">NEXT QUESTION &rarr;</button>
@@ -483,22 +483,34 @@
   <div id="cheatRoot">
 
     <div class="case-page">
-      <h2>Ten-codes</h2>
-      <p class="sub">full radio shorthand reference</p>
-      <table id="tenCodeTable"></table>
+      <h2>Radio codes</h2>
+      <p class="sub">what to say, when to say it, and an example of each</p>
+      <table id="radioCodeTable"></table>
     </div>
 
     <div class="case-page">
       <h2>Radio communication</h2>
       <p class="sub">sample live traffic</p>
 
-      <h3 style="margin-top:0;">Standard traffic stop</h3>
-      <div class="radio-box"><span class="tag">[UNIT]</span> Dispatch, 71-Lincoln-666 requesting a 10-35 on Vespucci Blvd, 10-60 black sedan, 2 occupants.
-<span class="tag">[DISPATCH]</span> 10-4, copy traffic stop Vespucci Blvd.</div>
+      <h3 style="margin-top:0;">Starting and ending patrol</h3>
+      <div class="radio-box"><span class="tag">[UNIT]</span> POLICE 41101 ON DUTY.
+<span class="tag">[UNIT]</span> 20-ADAM-10, clear from the station.
+<span class="tag">[UNIT]</span> 20-ADAM-10, Mission Row HQ, end of watch.</div>
 
-      <h3>Example updating radio traffic</h3>
-      <div class="radio-box"><span class="tag">[UNIT]</span> Dispatch, for the last 10-35 situation on Vespucci Blvd, it's now changing into active 10-57 (pursuit). Requesting 10-78 (backup) on my 10-20 (location). Suspect is now heading to (street or realtime location).
-<span class="tag">[DETAILS]</span> "Suspect is now heading north on Vespucci Blvd, taking right on T section, heading west on San Andreas Ave."</div>
+      <h3>Traffic stop</h3>
+      <div class="radio-box"><span class="tag">[UNIT]</span> CONTROL, 20-ADAM-10 will be Code 6 for a traffic stop at Clinton Ave, vehicle description [model - color - license plate]. No assistance needed.
+<span class="tag">[UNIT]</span> CONTROL, 20-ADAM-10, the last Code 6 traffic stop at Clinton Ave is Code 4. Now back in service.</div>
+
+      <h3>Code One check</h3>
+      <div class="radio-box"><span class="tag">[CONTROL]</span> 20-ADAM-10, Code One.
+<span class="tag">[UNIT]</span> Control, 20-ADAM-10, Code Six at Clinton Ave doing a traffic stop.</div>
+
+      <h3>Pursuit</h3>
+      <div class="radio-box"><span class="tag">[UNIT]</span> 20-ADAM-10, show me in pursuit with a Red Caracara, wanted for reckless driving. Two male occupants inside the vehicle. Eastbound from Hawick Ave, approaching Power Street. Requesting backup, airship, and supervisor. Code three.</div>
+
+      <h3>Store / bank robbery</h3>
+      <div class="radio-box"><span class="tag">[UNIT]</span> CONTROL, 20-ADAM-10, show us responding to a BANK/STORE ROBBERY at Clinton Ave. Requesting backup, airship/air unit, and a supervisor.
+<span class="tag">[OTHER UNIT]</span> CONTROL, 20-ADAM-15, show us responding.</div>
 
       <h3>Update call structure</h3>
       <p class="format-note">Keep every update in this order so dispatch and nearby units can follow without asking twice:</p>
@@ -517,6 +529,12 @@
           <i>"Suspect heading north on Vespucci Blvd, passing the gas station, suspect wearing a red hoodie."</i>
         </div>
       </div>
+    </div>
+
+    <div class="case-page">
+      <h2>Radio communication terms</h2>
+      <p class="sub">plain-language words used on every channel</p>
+      <table id="termsTable"></table>
     </div>
 
     <div class="case-page">
@@ -578,19 +596,6 @@
     </div>
 
     <div class="case-page">
-      <h2>Important &mdash; response priority</h2>
-      <p class="sub">how urgently to respond to a call</p>
-      <table>
-        <tr><th>Code</th><th>Meaning</th></tr>
-        <tr><td class="code">Code 1</td><td class="reveal-cell" onclick="toggleReveal(this)">Routine Call: No Lights / No Sirens</td></tr>
-        <tr><td class="code">Code 2</td><td class="reveal-cell" onclick="toggleReveal(this)">Routine Call: Lights On, Airhorn at Intersections</td></tr>
-        <tr><td class="code">Code 3</td><td class="reveal-cell" onclick="toggleReveal(this)">Emergency Response (Lights and Sirens)</td></tr>
-        <tr><td class="code">Code 4</td><td class="reveal-cell" onclick="toggleReveal(this)">All Clear</td></tr>
-        <tr><td class="code">Code 5</td><td class="reveal-cell" onclick="toggleReveal(this)">Investigating the Area</td></tr>
-      </table>
-    </div>
-
-    <div class="case-page">
       <h2>Miranda rights</h2>
       <p class="sub">read word for word, every arrest</p>
       <div class="miranda-box">
@@ -608,46 +613,35 @@
 </div>
 
 <script>
-const tenCodes = [
-  {code:'10-1', meaning:'Regroup / Meet at Location'},
-  {code:'10-2', meaning:'Good Signal'},
-  {code:'10-3', meaning:'Stop Transmitting / Clear the Radio!'},
-  {code:'10-4', meaning:'Affirmative / Solid Copy'},
-  {code:'10-7', meaning:'Not in Service'},
-  {code:'10-8', meaning:'Going Back on Service'},
-  {code:'10-9', meaning:'Please Repeat'},
-  {code:'10-11', meaning:'Discharge of Firearms'},
-  {code:'10-12', meaning:'Reporting Status / Stand-by'},
-  {code:'10-13', meaning:'Armed Civilian'},
-  {code:'10-20', meaning:'Requesting Location / Position'},
-  {code:'10-21', meaning:'Report Your Status'},
-  {code:'10-23', meaning:'Arrived on Scene'},
-  {code:'10-29', meaning:'Check for Warrants'},
-  {code:'10-31', meaning:'Crime in Progress'},
-  {code:'10-31A', meaning:'Burglary (House Robbery)'},
-  {code:'10-31B', meaning:'Store Robbery'},
-  {code:'10-32', meaning:'Armed Suspect'},
-  {code:'10-35', meaning:'Stopping a Vehicle (Traffic Stop)'},
-  {code:'10-37', meaning:'Car Stealing'},
-  {code:'10-38', meaning:'Felony Stop'},
-  {code:'10-41', meaning:'On Duty'},
-  {code:'10-42', meaning:'Off Duty'},
-  {code:'10-47', meaning:'Injured Civilian'},
-  {code:'10-50', meaning:'Traffic Accident'},
-  {code:'10-52', meaning:'Ambulance Required / Medical Assistance'},
-  {code:'10-55', meaning:'Illegal Race in Progress'},
-  {code:'10-57', meaning:'Hot Pursuit Situation'},
-  {code:'10-60', meaning:'Vehicle Description'},
-  {code:'10-66', meaning:'Active Shooting'},
-  {code:'10-76', meaning:'En Route / Responding'},
-  {code:'10-77', meaning:'Need Assistance (Non-Emergency)'},
-  {code:'10-78', meaning:'Need Assistance'},
-  {code:'10-88', meaning:'Suspicious Hand-off'},
-  {code:'10-90', meaning:'Bank Robbery in Progress'},
-  {code:'10-94', meaning:'Street Racing'},
-  {code:'10-95', meaning:'Suspect in Custody'},
-  {code:'10-99A', meaning:'Officer Down'},
-  {code:'10-99B', meaning:'Medic Down'}
+const radioCodes = [
+  {code:'ON DUTY / OFF DUTY', meaning:'Report "POLICE [BADGE NUMBER] ON DUTY" or "OFF DUTY"', example:'POLICE 41101 ON DUTY<br>POLICE 41101 OFF DUTY'},
+  {code:'STARTING PATROL', meaning:'Report "Clear" when you start patrol (plainclothes or uniform)', example:'20-ADAM-10, clear from the station.'},
+  {code:'ENDING PATROL', meaning:'Say "End of Watch" with your location when you finish your shift', example:'20-ADAM-10, Mission Row HQ, end of watch.'},
+  {code:'OFFICER NEEDS HELP', meaning:'Immediate help: life-threatening, serious injury, death, or serious threat to public safety', example:'20-ADAM-10, officer needs help, shots fired, westbound from Little Seoul.'},
+  {code:'BACK-UP UNIT REQUEST', meaning:'Need units right away, but not at the level of serious injury or death', example:'20-ADAM-10, requesting backup, man with a gun, northbound from La Puerta Freeway. Code three.'},
+  {code:'ADDITIONAL UNIT REQUEST', meaning:'Need extra units for a non-emergency situation', example:'20-ADAM-10, requesting one additional for Code Six on a blue sedan. Eastbound from Vinewood.'},
+  {code:'PURSUIT', meaning:'Announce a pursuit: vehicle, reason, suspect, location, direction, then request backup, airship, and supervisor', example:'20-ADAM-10, show me in pursuit with a Red Caracara, wanted for reckless driving. Two male occupants inside the vehicle. Eastbound from Hawick Ave, approaching Power Street. Requesting backup, airship, and supervisor. Code three.'},
+  {code:'CODE ALPHA', meaning:'Organize a meet-up at a location, also used for roll call', example:'20-ADAM-10, notify all Mission Row HQ Patrol Division units for Code Alpha at Mission Row Police Station.'},
+  {code:'CODE-1', meaning:'Control is not receiving info from a unit: respond immediately', example:'Control, 20-ADAM-10, Code One.<br>Reply: Control, 20-ADAM-10, Code Six at Clinton Ave doing a traffic stop.'},
+  {code:'CODE-2', meaning:'Urgent call, no sirens, obey traffic laws (e.g. suspicious activity)', example:'20-ADAM-10, responding to suspicious activity at Clinton Ave, Code two.'},
+  {code:'CODE-3', meaning:'Emergency call: respond immediately', example:'20-ADAM-10, requesting backup, man with a gun, northbound from La Puerta Freeway. Code three.'},
+  {code:'CODE-4', meaning:'No further assistance needed, closes the incident', example:'20-ADAM-10, code four, suspect is in custody.<br>20-ADAM-10, code four, sufficient units on scene.'},
+  {code:'CODE-4 ADAM / CODE-4A', meaning:'No further assistance needed on scene, but the suspect is still in the area', example:'20-ADAM-10, Code-4 Adam at Hawick Avenue, a white male wearing a white shirt and black jeans. Last seen heading southbound towards Vinewood Boulevard.'},
+  {code:'CODE-5', meaning:'Stakeout (normally detectives only), all units avoid the area', example:'NORA-10, Code five at Little Seoul.'},
+  {code:'CODE-6', meaning:'On scene conducting a field investigation, no assistance needed', example:'20-ADAM-10, code six, southwest corner of Strawberry Avenue.'},
+  {code:'CODE-7', meaning:'Request to take a break at a parked location', example:'20-ADAM-10, request for Code-7.<br>Granted: "OK for seven." Not granted: "Continue patrol."'},
+  {code:'CODE-10', meaning:'Check a suspect for warrants or wanted records', example:'20-ADAM-10, Code Ten on two. Caleb Foster and Michael Gurney.'}
+];
+
+const radioTerms = [
+  {code:'ROGER / COPY', meaning:'Understood, will comply'},
+  {code:'COME IN', meaning:'You are being called'},
+  {code:'STAND BY', meaning:'Wait until an appropriate reply is given, or do not transmit'},
+  {code:'GO AHEAD', meaning:'Go ahead and send your message'},
+  {code:'REPEAT', meaning:'Repeat your message'},
+  {code:'EN ROUTE', meaning:'Driving to the location of the ongoing incident'},
+  {code:'OUT', meaning:'Out of service, unavailable for calls'},
+  {code:'CLEAR', meaning:'No assignment in progress, available for calls'}
 ];
 
 const icCodes = [
@@ -659,55 +653,56 @@ const icCodes = [
   {code:'IC6', meaning:'Unknown Ethnicity'}
 ];
 
-const responseCodes = [
-  {code:'Code 1', meaning:'Routine Call: No Lights / No Sirens'},
-  {code:'Code 2', meaning:'Routine Call: Lights On, Airhorn at Intersections'},
-  {code:'Code 3', meaning:'Emergency Response (Lights and Sirens)'},
-  {code:'Code 4', meaning:'All Clear'},
-  {code:'Code 5', meaning:'Investigating the Area'}
-];
-
 const callsignCodes = [
   {code:'BOSS-XX', meaning:'SASP HC (Chief / Command)'},
   {code:'DAVID-XX', meaning:'SASP Basic Unit'},
-  {code:'HOTEL-XX', meaning:'SASP Interceptor'},
+  {code:'HENRY-XX', meaning:'SASP Interceptor'},
   {code:'VICTOR-XX', meaning:'SASP Motorcycle'},
   {code:'FALCON-XX', meaning:'SASP Air'},
-  {code:'FRANK-XX', meaning:'LSPD HC (Chief / Command)'},
+  {code:'STAFF-XX', meaning:'LSPD HC (Chief / Command)'},
   {code:'XX-LINCOLN-XX', meaning:'LSPD Basic Unit, solo'},
   {code:'XX-ADAM-XX', meaning:'LSPD Basic Unit, partnered'},
-  {code:'XX-VIPER-XX', meaning:'LSPD HSIU'},
+  {code:'XX-HOTEL-XX', meaning:'LSPD HSIU'},
   {code:'XX-MARY-XX', meaning:'LSPD Motorcycle'},
-  {code:'BLAZE-XX', meaning:'LSPD SWAT'},
-  {code:'DARK-XX', meaning:'LSPD CID'},
+  {code:'GOLIATH-XX', meaning:'LSPD SWAT'},
+  {code:'CHARLIE-XX', meaning:'LSPD CID'},
   {code:'AIR-XX', meaning:'LSPD ASD (Air Support)'},
-  {code:'MARSHAL-XX', meaning:'LSSD HC (Chief / Command)'},
+  {code:'SHERIFF-XX', meaning:'LSSD HC (Chief / Command)'},
   {code:'XX-KING-XX', meaning:'LSSD Basic Unit, solo'},
   {code:'XX-ROBERT-XX', meaning:'LSSD Basic Unit, partnered'},
-  {code:'HYENA-XX', meaning:'LSSD Motorcycle'},
-  {code:'SONIC-XX', meaning:'LSSD HSIU'},
+  {code:'PUMA-XX', meaning:'LSSD Motorcycle'},
+  {code:'VIPER-XX', meaning:'LSSD HSIU'},
   {code:'SIERRA-XX', meaning:'LSSD SEB'},
-  {code:'CASPER-XX', meaning:'LSSD Detective'},
-  {code:'GRIFFIN-XX', meaning:'LSSD ASD (Air Support)'}
+  {code:'DELTA-XX', meaning:'LSSD Detective'},
+  {code:'AERO-XX', meaning:'LSSD ASD (Air Support)'}
 ];
 
 const categories = {
-  all:      {label:'ALL',       bank: [].concat(tenCodes, icCodes, responseCodes, callsignCodes)},
-  ten:      {label:'TEN-CODES', bank: tenCodes},
-  ic:       {label:'IC CODES',  bank: icCodes},
-  response: {label:'RESPONSE',  bank: responseCodes},
-  callsign: {label:'CALLSIGNS', bank: callsignCodes}
+  all:      {label:'ALL',          bank: [].concat(radioCodes, radioTerms, icCodes, callsignCodes)},
+  radio:    {label:'RADIO CODES',  bank: radioCodes},
+  terms:    {label:'TERMS',        bank: radioTerms},
+  ic:       {label:'IC CODES',     bank: icCodes},
+  callsign: {label:'CALLSIGNS',    bank: callsignCodes}
 };
 
-function buildTenCodeTable(){
-  const table = document.getElementById('tenCodeTable');
-  let html = '<tr><th>Code</th><th>Meaning</th></tr>';
-  tenCodes.forEach(row => {
+function buildRadioCodeTable(){
+  const table = document.getElementById('radioCodeTable');
+  let html = '<tr><th>Radio code</th><th>Meaning</th><th>Example</th></tr>';
+  radioCodes.forEach(row => {
+    html += `<tr><td class="code">${row.code}</td><td class="reveal-cell" onclick="toggleReveal(this)">${row.meaning}</td><td>${row.example}</td></tr>`;
+  });
+  table.innerHTML = html;
+}
+function buildTermsTable(){
+  const table = document.getElementById('termsTable');
+  let html = '<tr><th>Term</th><th>Meaning</th></tr>';
+  radioTerms.forEach(row => {
     html += `<tr><td class="code">${row.code}</td><td class="reveal-cell" onclick="toggleReveal(this)">${row.meaning}</td></tr>`;
   });
   table.innerHTML = html;
 }
-buildTenCodeTable();
+buildRadioCodeTable();
+buildTermsTable();
 
 function togglePractice(){
   const btn = document.getElementById('practiceBtn');
